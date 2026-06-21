@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.tar
+*.zip
+*.docx
+*.png
+Submission/
+k8s/tls.key
+k8s/tls.crt

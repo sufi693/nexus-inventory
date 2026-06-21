@@ -1,0 +1,35 @@
+replicaCount: 2
+
+app:
+  image: inventory-management
+  tag: latest
+  port: 3000
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+
+mysql:
+  image: mysql
+  tag: "8.0"
+  port: 3306
+  rootPassword: rootpass123
+  database: inventory_db
+  user: admin
+  password: admin123
+  storage: 1Gi
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30080
+
+ingress:
+  enabled: true
+  host: nexus-inventory.local
+
+session:
+  secret: inventory-session-secret-2024

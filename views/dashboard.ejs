@@ -1,0 +1,167 @@
+<%- include('partials/header') %>
+
+<!-- Welcome Banner -->
+<div class="welcome-banner mb-4">
+  <div class="d-flex justify-content-between align-items-center position-relative" style="z-index:1">
+    <div>
+      <h2 class="fw-bold mb-1" style="color:white">Welcome back, <%= user.full_name %>! 👋</h2>
+      <p class="mb-0" style="opacity:0.85">Here's your inventory overview for today</p>
+    </div>
+    <a href="/items/add" class="btn btn-light fw-bold px-4 py-2" style="border-radius:12px; color:#7c3aed;">
+      <i class="bi bi-plus-lg me-2"></i>Add Item
+    </a>
+  </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="card stat-card stat-purple">
+      <div class="stat-icon"><i class="bi bi-box"></i></div>
+      <h3><%= totalItems %></h3>
+      <p class="mb-0">Total Items</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card stat-emerald">
+      <div class="stat-icon"><i class="bi bi-tags"></i></div>
+      <h3><%= totalCategories %></h3>
+      <p class="mb-0">Categories</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card stat-cyan">
+      <div class="stat-icon"><i class="bi bi-currency-dollar"></i></div>
+      <h3>$<%= Number(totalValue).toLocaleString('en-US', {minimumFractionDigits: 2}) %></h3>
+      <p class="mb-0">Total Value</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card stat-orange">
+      <div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
+      <h3><%= lowStock %></h3>
+      <p class="mb-0">Low Stock</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recent Items -->
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center py-3">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2" style="color:#7c3aed"></i>Recent Items</h5>
+        <a href="/items" class="btn btn-sm btn-outline-primary">View All</a>
+      </div>
+      <div class="card-body">
+        <% if (recentItems.length === 0) { %>
+          <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 4rem; color: #c4b5fd;"></i>
+            <h5 class="mt-3 fw-bold" style="color:#64748b">No items yet</h5>
+            <p class="text-muted">Start by adding your first inventory item</p>
+            <a href="/items/add" class="btn btn-primary mt-2"><i class="bi bi-plus-lg me-2"></i>Add First Item</a>
+          </div>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Stock</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentItems.forEach(item => { %>
+                <tr>
+                  <td><strong><%= item.name %></strong></td>
+                  <td><span class="badge bg-secondary" style="background:#ede9fe!important;color:#7c3aed!important;"><%= item.category_name || 'Uncategorized' %></span></td>
+                  <td>
+                    <span class="badge <%= item.quantity < 10 ? 'bg-danger' : 'bg-success' %>"><%= item.quantity %> units</span>
+                  </td>
+                  <td class="fw-bold">$<%= Number(item.price).toFixed(2) %></td>
+                  <td>
+                    <a href="/items/edit/<%= item.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                  </td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Sidebar -->
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header py-3">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-lightning-fill me-2" style="color:#f59e0b"></i>Quick Actions</h5>
+      </div>
+      <div class="card-body d-grid gap-3">
+        <a href="/items/add" class="quick-action">
+          <div class="action-icon" style="background:linear-gradient(135deg,#7c3aed,#9333ea)">
+            <i class="bi bi-plus-lg"></i>
+          </div>
+          <div>
+            <div>Add New Item</div>
+            <small class="text-muted fw-normal">Add product to inventory</small>
+          </div>
+        </a>
+        <a href="/categories" class="quick-action">
+          <div class="action-icon" style="background:linear-gradient(135deg,#059669,#10b981)">
+            <i class="bi bi-tags"></i>
+          </div>
+          <div>
+            <div>Manage Categories</div>
+            <small class="text-muted fw-normal">Organize your items</small>
+          </div>
+        </a>
+        <a href="/items" class="quick-action">
+          <div class="action-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">
+            <i class="bi bi-search"></i>
+          </div>
+          <div>
+            <div>Search Items</div>
+            <small class="text-muted fw-normal">Find items quickly</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Inventory Summary -->
+    <div class="card">
+      <div class="card-header py-3">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-pie-chart-fill me-2" style="color:#06b6d4"></i>Summary</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted">Total Items</span>
+          <span class="fw-bold"><%= totalItems %></span>
+        </div>
+        <div class="stock-bar mb-3">
+          <div class="stock-bar-fill" style="width:<%= totalItems > 0 ? '100' : '0' %>%; background:linear-gradient(90deg,#7c3aed,#06b6d4);"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted">Categories</span>
+          <span class="fw-bold"><%= totalCategories %></span>
+        </div>
+        <div class="stock-bar mb-3">
+          <div class="stock-bar-fill" style="width:<%= totalCategories > 0 ? Math.min(totalCategories * 20, 100) : '0' %>%; background:linear-gradient(90deg,#059669,#10b981);"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted">Low Stock Alerts</span>
+          <span class="fw-bold text-danger"><%= lowStock %></span>
+        </div>
+        <div class="stock-bar">
+          <div class="stock-bar-fill" style="width:<%= lowStock > 0 ? Math.min(lowStock * 25, 100) : '0' %>%; background:linear-gradient(90deg,#ea580c,#ef4444);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

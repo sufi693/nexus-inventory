@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/COMTECH/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/8a0df8eb-10f9-4c69-aada-b7d959598660/79d47095-b1c0-4b3e-8353-a85b479ee2bc/skills/docx/**)",
+      "Bash(python scripts/office/unpack.py \"C:\\\\Users\\\\COMTECH\\\\Downloads\\\\Project CCF - SP26.docx\" unpacked/)",
+      "Bash(pip install *)",
+      "Bash(npm install *)",
+      "Bash(docker --version)",
+      "Bash(kubectl version *)",
+      "Bash(minikube version *)",
+      "Bash(mysql --version)",
+      "Bash(docker build *)",
+      "Bash(kubectl create *)",
+      "Bash(kubectl apply *)",
+      "Bash(kubectl get *)",
+      "Bash(kubectl logs *)",
+      "Bash(kubectl describe *)",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "Bash(kubectl port-forward *)",
+      "Bash(where mysql *)",
+      "Bash(npm list *)",
+      "PowerShell(kubectl get pods)",
+      "mcp__Claude_in_Chrome__computer",
+      "PowerShell(pip install opencv-python matplotlib numpy)"
+    ]
+  }
+}
